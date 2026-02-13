@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emma - Seu Parceiro de Inglês</title>
+    <title>Emma PRO - Método de Imersão</title>
     <style>
         * {
             margin: 0;
@@ -15,13 +15,12 @@
             --primary: #6366f1;
             --primary-dark: #4f46e5;
             --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
             --bg: #f8fafc;
             --card: #ffffff;
             --text: #1e293b;
             --text-light: #64748b;
-            --border: #e2e8f0;
-            --success: #10b981;
-            --warning: #f59e0b;
         }
 
         body {
@@ -31,15 +30,14 @@
             line-height: 1.6;
         }
 
-        /* Header */
+        /* Header Premium */
         .header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            background: linear-gradient(135deg, #1e1b4b 0%, var(--primary) 100%);
             color: white;
             padding: 1rem;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
         }
 
         .header-content {
@@ -58,183 +56,362 @@
             gap: 0.5rem;
         }
 
-        .nav-tabs {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .nav-tab {
+        .streak {
             background: rgba(255,255,255,0.2);
-            border: none;
-            color: white;
             padding: 0.5rem 1rem;
             border-radius: 2rem;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .nav-tab:hover, .nav-tab.active {
-            background: white;
-            color: var(--primary);
-        }
-
-        /* Main Container */
+        /* Container Principal */
         .container {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 2rem 1rem;
         }
 
-        /* Progress Section */
-        .progress-card {
+        /* Sistema de Lição */
+        .lesson-container {
             background: var(--card);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .progress-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-
-        .progress-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-        }
-
-        .progress-day {
-            background: var(--primary);
-            color: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: 1rem;
-            font-size: 0.875rem;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 0.5rem;
-            background: var(--border);
-            border-radius: 1rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
             overflow: hidden;
+        }
+
+        .lesson-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .lesson-title {
+            font-size: 1.75rem;
             margin-bottom: 0.5rem;
         }
 
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            transition: width 0.3s;
-        }
-
-        .progress-text {
-            color: var(--text-light);
-            font-size: 0.875rem;
-        }
-
-        /* Grid Layout */
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 2rem;
-        }
-
-        @media (max-width: 768px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Sidebar */
-        .sidebar {
+        .lesson-meta {
             display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
         }
 
-        .menu-card {
-            background: var(--card);
+        /* Barra de Progresso da Lição */
+        .lesson-progress {
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            margin-top: 1.5rem;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .lesson-progress-fill {
+            height: 100%;
+            background: white;
+            transition: width 0.5s;
+        }
+
+        /* Área de Conteúdo */
+        .lesson-content {
+            padding: 2rem;
+            min-height: 500px;
+        }
+
+        /* ETAPA 1: CONTEXTO (Input Compreensível) */
+        .context-stage {
+            text-align: center;
+        }
+
+        .context-image {
+            width: 100%;
+            max-width: 400px;
+            height: 250px;
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
             border-radius: 1rem;
-            padding: 1rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 2px solid transparent;
-        }
-
-        .menu-card:hover, .menu-card.active {
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .menu-card-icon {
-            width: 3rem;
-            height: 3rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 0.75rem;
+            margin: 0 auto 2rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .context-scene {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 1rem;
+            font-size: 1rem;
+        }
+
+        .phrase-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .phrase-english {
+            font-size: 1.75rem;
+            font-weight: bold;
             margin-bottom: 0.5rem;
         }
 
-        .menu-card h3 {
+        .phrase-phonetic {
             font-size: 1rem;
-            margin-bottom: 0.25rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
         }
 
-        .menu-card p {
-            font-size: 0.875rem;
-            color: var(--text-light);
+        .phrase-portuguese {
+            font-size: 1.1rem;
+            opacity: 0.9;
         }
 
-        /* Main Content */
-        .main-content {
-            background: var(--card);
+        .play-button {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .play-button:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .play-button.playing {
+            animation: pulse-blue 1s infinite;
+        }
+
+        @keyframes pulse-blue {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(255,255,255,0); }
+        }
+
+        /* ETAPA 2: SHADOWING */
+        .shadowing-stage {
+            text-align: center;
+        }
+
+        .shadowing-instruction {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .audio-wave {
+            height: 100px;
+            background: linear-gradient(90deg, #e0e7ff 0%, #c7d2fe 50%, #e0e7ff 100%);
             border-radius: 1rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            overflow: hidden;
-            min-height: 600px;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
         }
 
-        .content-header {
+        .wave-bar {
+            width: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+            animation: wave 1s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 20%; }
+            50% { height: 80%; }
+        }
+
+        .record-section {
+            margin-top: 2rem;
+        }
+
+        .record-button {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            background: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .record-button:hover {
+            transform: scale(1.05);
+            background: #eef2ff;
+        }
+
+        .record-button.recording {
+            background: var(--error);
+            border-color: var(--error);
+            color: white;
+            animation: pulse-red 1s infinite;
+        }
+
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(239,68,68,0); }
+        }
+
+        .similarity-meter {
+            margin-top: 1.5rem;
             padding: 1.5rem;
-            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+            border-radius: 1rem;
+        }
+
+        .meter-label {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-        }
-
-        .content-title {
-            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
             font-weight: 600;
         }
 
-        /* Chat Area */
-        .chat-container {
-            display: flex;
-            flex-direction: column;
-            height: 600px;
+        .meter-bar {
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
         }
 
-        .chat-messages {
-            flex: 1;
-            overflow-y: auto;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--error), var(--warning), var(--success));
+            transition: width 1s;
+            border-radius: 10px;
+        }
+
+        /* ETAPA 3: EXERCÍCIOS */
+        .exercise-stage {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .exercise-type-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-question {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 3px solid var(--primary);
+            margin: 0 0.25rem;
+            text-align: center;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 1rem;
         }
 
-        .message {
-            max-width: 80%;
-            padding: 1rem;
+        .option-card {
+            padding: 1.5rem;
+            border: 2px solid var(--border);
             border-radius: 1rem;
-            animation: fadeIn 0.3s ease;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary);
+            background: #eef2ff;
+            transform: translateY(-2px);
+        }
+
+        .option-card.correct {
+            border-color: var(--success);
+            background: #d1fae5;
+            animation: correct-pop 0.5s;
+        }
+
+        .option-card.wrong {
+            border-color: var(--error);
+            background: #fee2e2;
+            animation: shake 0.5s;
+        }
+
+        @keyframes correct-pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* ETAPA 4: CONVERSA COM EMMA */
+        .chat-stage {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .chat-context {
+            background: #f0fdf4;
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .emma-chat-box {
+            background: var(--bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            height: 400px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            animation: fadeIn 0.3s;
         }
 
         @keyframes fadeIn {
@@ -242,35 +419,15 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .message.emma {
-            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
-            align-self: flex-start;
-            border-bottom-left-radius: 0.25rem;
-        }
-
-        .message.user {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            align-self: flex-end;
-            border-bottom-right-radius: 0.25rem;
-        }
-
-        .message-header {
+        .emma-msg {
             display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-            font-size: 0.875rem;
-            font-weight: 600;
+            gap: 0.75rem;
+            align-items: flex-start;
         }
 
-        .message.emma .message-header {
-            color: var(--primary);
-        }
-
-        .message-avatar {
-            width: 2rem;
-            height: 2rem;
+        .emma-avatar {
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             display: flex;
@@ -278,72 +435,53 @@
             justify-content: center;
             color: white;
             font-weight: bold;
+            flex-shrink: 0;
         }
 
-        .message-text {
-            line-height: 1.6;
+        .emma-bubble {
+            background: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            border-bottom-left-radius: 0.25rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 80%;
         }
 
-        .message-actions {
+        .user-msg {
             display: flex;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
+            justify-content: flex-end;
         }
 
-        .msg-btn {
-            background: rgba(255,255,255,0.2);
-            border: none;
-            padding: 0.25rem 0.5rem;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            font-size: 0.75rem;
-            color: inherit;
-            transition: all 0.2s;
+        .user-bubble {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            border-bottom-right-radius: 0.25rem;
+            max-width: 80%;
         }
 
-        .msg-btn:hover {
-            background: rgba(255,255,255,0.3);
-        }
-
-        .translation {
-            margin-top: 0.5rem;
-            padding-top: 0.5rem;
-            border-top: 1px solid rgba(0,0,0,0.1);
-            font-size: 0.875rem;
-            color: var(--text-light);
-            font-style: italic;
-        }
-
-        /* Chat Input */
         .chat-input-area {
-            padding: 1rem 1.5rem;
-            border-top: 1px solid var(--border);
-            background: var(--bg);
-        }
-
-        .input-container {
             display: flex;
             gap: 0.5rem;
-            align-items: center;
         }
 
         .chat-input {
             flex: 1;
-            padding: 0.75rem 1rem;
+            padding: 1rem;
             border: 2px solid var(--border);
             border-radius: 2rem;
             font-size: 1rem;
             outline: none;
-            transition: border-color 0.3s;
         }
 
         .chat-input:focus {
             border-color: var(--primary);
         }
 
-        .voice-btn, .send-btn {
-            width: 3rem;
-            height: 3rem;
+        .chat-voice-btn, .chat-send-btn {
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             border: none;
             cursor: pointer;
@@ -351,1053 +489,862 @@
             align-items: center;
             justify-content: center;
             font-size: 1.25rem;
-            transition: all 0.3s;
         }
 
-        .voice-btn {
-            background: var(--card);
+        .chat-voice-btn {
+            background: var(--bg);
             border: 2px solid var(--border);
         }
 
-        .voice-btn:hover, .voice-btn.recording {
-            background: var(--secondary);
+        .chat-voice-btn.recording {
+            background: var(--error);
             color: white;
-            border-color: var(--secondary);
+            border-color: var(--error);
         }
 
-        .send-btn {
+        .chat-send-btn {
             background: var(--primary);
             color: white;
         }
 
-        .send-btn:hover {
-            background: var(--primary-dark);
-            transform: scale(1.05);
+        /* Hints de Conversa */
+        .conversation-hints {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #fef3c7;
+            border-radius: 0.5rem;
         }
 
-        /* Lesson Content */
-        .lesson-content {
+        .hint-title {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .hint-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .hint-chip {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .hint-chip:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Botões de Navegação */
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .nav-btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .nav-btn-primary {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            flex: 1;
+        }
+
+        .nav-btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16,185,129,0.3);
+        }
+
+        /* Sistema de Review */
+        .review-card {
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+            border-radius: 1rem;
             padding: 1.5rem;
+            margin-top: 2rem;
         }
 
-        .lesson-section {
-            margin-bottom: 2rem;
-        }
-
-        .lesson-section h3 {
-            color: var(--primary);
+        .review-title {
+            font-weight: 600;
             margin-bottom: 1rem;
-            font-size: 1.1rem;
+            color: #5b21b6;
         }
 
-        .task-list {
-            list-style: none;
+        .review-items {
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
         }
 
-        .task-item {
+        .review-item {
             display: flex;
             align-items: center;
             gap: 1rem;
-            padding: 1rem;
-            background: var(--bg);
-            border-radius: 0.75rem;
-            cursor: pointer;
-            transition: all 0.2s;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 0.5rem;
         }
 
-        .task-item:hover {
-            background: #e0e7ff;
-        }
-
-        .task-item.completed {
-            opacity: 0.6;
-        }
-
-        .task-item.completed .task-text {
-            text-decoration: line-through;
-        }
-
-        .task-checkbox {
-            width: 1.5rem;
-            height: 1.5rem;
-            border: 2px solid var(--primary);
-            border-radius: 0.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            transition: all 0.2s;
-        }
-
-        .task-item.completed .task-checkbox {
-            background: var(--success);
-            border-color: var(--success);
-        }
-
-        .task-text {
-            flex: 1;
-        }
-
-        .task-duration {
-            color: var(--text-light);
-            font-size: 0.875rem;
-        }
-
-        /* Phase Cards */
-        .phases-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        @media (max-width: 768px) {
-            .phases-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .phase-card {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 1.5rem;
-            border-radius: 1rem;
-            text-align: center;
-        }
-
-        .phase-card.active {
-            background: linear-gradient(135deg, var(--secondary), #db2777);
-            transform: scale(1.05);
-            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
-        }
-
-        .phase-number {
-            font-size: 2rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        .phase-title {
-            font-size: 1rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .phase-desc {
-            font-size: 0.875rem;
-            opacity: 0.9;
-        }
-
-        /* Tips Box */
-        .tips-box {
-            background: linear-gradient(135deg, #fef3c7, #fde68a);
-            border-left: 4px solid var(--warning);
-            padding: 1rem;
-            border-radius: 0 0.5rem 0.5rem 0;
-            margin-top: 1rem;
-        }
-
-        .tips-box h4 {
-            color: #92400e;
-            margin-bottom: 0.5rem;
-        }
-
-        .tips-box ul {
-            margin-left: 1.5rem;
-            color: #78350f;
-        }
-
-        /* Welcome Screen */
-        .welcome-screen {
-            text-align: center;
-            padding: 3rem 1.5rem;
-        }
-
-        .welcome-avatar {
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        .review-icon {
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            margin: 0 auto 1.5rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3rem;
-            animation: pulse 2s infinite;
+            font-size: 1.25rem;
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+        .review-icon.mastered {
+            background: #d1fae5;
         }
 
-        .welcome-screen h2 {
-            font-size: 1.75rem;
+        .review-icon.learning {
+            background: #fef3c7;
+        }
+
+        .review-icon.struggling {
+            background: #fee2e2;
+        }
+
+        /* Tela de Conquista */
+        .achievement-screen {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .achievement-icon {
+            font-size: 6rem;
             margin-bottom: 1rem;
-            color: var(--text);
+            animation: bounce 1s infinite;
         }
 
-        .welcome-screen p {
-            color: var(--text-light);
-            max-width: 500px;
-            margin: 0 auto 2rem;
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
         }
 
-        .start-btn {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            border: none;
-            padding: 1rem 2rem;
-            border-radius: 2rem;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: transform 0.3s;
+        .xp-gained {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--success);
+            margin: 1rem 0;
         }
 
-        .start-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
-        }
-
-        /* Hidden */
+        /* Utilitários */
         .hidden {
             display: none !important;
         }
 
-        /* Voice Status */
-        .voice-status {
-            text-align: center;
-            padding: 0.5rem;
-            color: var(--text-light);
-            font-size: 0.875rem;
+        .fade-in {
+            animation: fadeIn 0.5s;
         }
 
-        .voice-status.recording {
-            color: var(--secondary);
-            font-weight: 600;
-        }
-
-        /* Correction Box */
-        .correction-box {
-            background: #fee2e2;
-            border-left: 4px solid #ef4444;
-            padding: 0.75rem;
-            border-radius: 0 0.5rem 0.5rem 0;
-            margin-top: 0.5rem;
-            font-size: 0.875rem;
-        }
-
-        .correction-box .error {
-            color: #dc2626;
-            text-decoration: line-through;
-        }
-
-        .correction-box .correct {
-            color: #16a34a;
-            font-weight: 600;
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .lesson-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
     <header class="header">
         <div class="header-content">
             <div class="logo">
                 <span>🎯</span>
-                <span>Emma - Fluência em 90 Dias</span>
+                <span>Emma PRO</span>
             </div>
-            <nav class="nav-tabs">
-                <button class="nav-tab active" onclick="showTab('jornada')">📚 Minha Jornada</button>
-                <button class="nav-tab" onclick="showTab('livre')">💬 Conversa Livre</button>
-            </nav>
+            <div class="streak">
+                <span>🔥</span>
+                <span id="streakCount">3 dias seguidos</span>
+            </div>
         </div>
     </header>
 
     <div class="container">
-        <!-- Progress Card -->
-        <div class="progress-card">
-            <div class="progress-header">
-                <span class="progress-title">Seu Progresso</span>
-                <span class="progress-day" id="currentDay">Dia 1 de 90</span>
+        <div class="lesson-container">
+            <!-- Header da Lição -->
+            <div class="lesson-header">
+                <div class="lesson-title" id="lessonTitle">Lição 1: Apresentações</div>
+                <div class="lesson-meta">
+                    <span>⏱️ <span id="lessonTime">0</span>/20 min</span>
+                    <span>📊 Nível: Iniciante</span>
+                    <span>🎯 Foco: Conversação</span>
+                </div>
+                <div class="lesson-progress">
+                    <div class="lesson-progress-fill" id="lessonProgress" style="width: 0%"></div>
+                </div>
             </div>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressFill" style="width: 1%"></div>
-            </div>
-            <div class="progress-text" id="progressText">1% completo - Continue assim! 🚀</div>
-        </div>
 
-        <div class="grid">
-            <!-- Sidebar -->
-            <aside class="sidebar">
-                <div class="menu-card active" onclick="showSection('tarefas')">
-                    <div class="menu-card-icon">📋</div>
-                    <h3>Tarefa de Hoje</h3>
-                    <p>Complete sua missão diária</p>
-                </div>
-                <div class="menu-card" onclick="showSection('plano')">
-                    <div class="menu-card-icon">🗺️</div>
-                    <h3>Plano 90 Dias</h3>
-                    <p>Ver todas as fases</p>
-                </div>
-                <div class="menu-card" onclick="showSection('conquistas')">
-                    <div class="menu-card-icon">🏆</div>
-                    <h3>Conquistas</h3>
-                    <p>Seu histórico</p>
-                </div>
+            <!-- Conteúdo da Lição -->
+            <div class="lesson-content" id="lessonContent">
                 
-                <div class="tips-box">
-                    <h4>💡 Dica do Dia</h4>
-                    <ul>
-                        <li>Pratique voz todos os dias</li>
-                        <li>Não tenha medo de errar</li>
-                        <li>Pergunte quando não entender</li>
-                    </ul>
-                </div>
-            </aside>
-
-            <!-- Main Content -->
-            <main class="main-content">
-                <!-- Tarefas Section -->
-                <div id="tarefas-section" class="content-section">
-                    <div class="content-header">
-                        <h2 class="content-title">📋 Tarefas de Hoje</h2>
-                        <span id="taskDate"></span>
-                    </div>
-                    <div class="lesson-content" id="dailyTasks">
-                        <!-- Tasks injected by JS -->
-                    </div>
-                </div>
-
-                <!-- Plano Section -->
-                <div id="plano-section" class="content-section hidden">
-                    <div class="content-header">
-                        <h2 class="content-title">🗺️ Plano de 90 Dias</h2>
-                    </div>
-                    <div class="lesson-content">
-                        <div class="phases-grid">
-                            <div class="phase-card active" id="phase1">
-                                <div class="phase-number">30</div>
-                                <div class="phase-title">Fase 1: Sobrevivência</div>
-                                <div class="phase-desc">Frases essenciais e apresentações</div>
-                            </div>
-                            <div class="phase-card" id="phase2">
-                                <div class="phase-number">30</div>
-                                <div class="phase-title">Fase 2: Conversação</div>
-                                <div class="phase-desc">Opiniões e histórias</div>
-                            </div>
-                            <div class="phase-card" id="phase3">
-                                <div class="phase-number">30</div>
-                                <div class="phase-title">Fase 3: Fluência</div>
-                                <div class="phase-desc">Debates e pensamento em inglês</div>
-                            </div>
-                        </div>
-                        <div id="phaseDetails"></div>
-                    </div>
-                </div>
-
-                <!-- Conquistas Section -->
-                <div id="conquistas-section" class="content-section hidden">
-                    <div class="content-header">
-                        <h2 class="content-title">🏆 Suas Conquistas</h2>
-                    </div>
-                    <div class="lesson-content">
-                        <div class="task-list" id="achievementsList">
-                            <!-- Achievements injected by JS -->
+                <!-- ETAPA 1: CONTEXTO -->
+                <div class="context-stage" id="stage1">
+                    <div class="context-image">
+                        🛫
+                        <div class="context-scene">
+                            Você acabou de chegar em um hotel em Nova York. O recepcionista sorri e pergunta seu nome.
                         </div>
                     </div>
+                    
+                    <p style="color: var(--text-light); margin-bottom: 1rem;">
+                        Antes de falar, observe e escute:
+                    </p>
+
+                    <div class="phrase-card">
+                        <div class="phrase-english">"Hello, my name is..."</div>
+                        <div class="phrase-phonetic">/həˈloʊ, maɪ neɪm ɪz/</div>
+                        <div class="phrase-portuguese">"Olá, meu nome é..."</div>
+                        <button class="play-button" onclick="playAudio('hello-my-name-is')">▶️</button>
+                    </div>
+
+                    <div class="phrase-card" style="background: linear-gradient(135deg, var(--secondary), #db2777);">
+                        <div class="phrase-english">"Nice to meet you!"</div>
+                        <div class="phrase-phonetic">/naɪs tuː miːt juː/</div>
+                        <div class="phrase-portuguese">"Prazer em conhecê-lo!"</div>
+                        <button class="play-button" onclick="playAudio('nice-to-meet-you')">▶️</button>
+                    </div>
+
+                    <div class="shadowing-instruction">
+                        <strong>💡 Dica de Pronúncia:</strong><br>
+                        "Hello" soa como "Rélou" - o H é suave e o final é aberto.<br>
+                        "Nice" soa como "Náis" - o final parece com "ice" (gelo).
+                    </div>
                 </div>
 
-                <!-- Chat Section (Conversa Livre) -->
-                <div id="chat-section" class="content-section hidden">
-                    <div class="content-header">
-                        <h2 class="content-title">💬 Conversa com Emma</h2>
-                        <button onclick="speakText('Hello! I am Emma, your English practice partner. How are you today?')" style="background:none;border:none;cursor:pointer;font-size:1.5rem;">🔊</button>
+                <!-- ETAPA 2: SHADOWING -->
+                <div class="shadowing-stage hidden" id="stage2">
+                    <div class="shadowing-instruction">
+                        <strong>🎯 Shadowing:</strong> Ouça e repita EXATAMENTE junto com o áudio. Tente imitar o ritmo e entonação.
                     </div>
-                    <div class="chat-container">
-                        <div class="chat-messages" id="chatMessages">
-                            <div class="message emma">
-                                <div class="message-header">
-                                    <div class="message-avatar">E</div>
-                                    <span>Emma</span>
+
+                    <div class="phrase-card">
+                        <div class="phrase-english">"Hello, my name is [seu nome]"</div>
+                        <button class="play-button" onclick="playAndShadow()">▶️</button>
+                    </div>
+
+                    <div class="audio-wave" id="audioWave">
+                        <div class="wave-bar" style="height: 40%; animation-delay: 0s;"></div>
+                        <div class="wave-bar" style="height: 60%; animation-delay: 0.1s;"></div>
+                        <div class="wave-bar" style="height: 80%; animation-delay: 0.2s;"></div>
+                        <div class="wave-bar" style="height: 50%; animation-delay: 0.3s;"></div>
+                        <div class="wave-bar" style="height: 70%; animation-delay: 0.4s;"></div>
+                        <div class="wave-bar" style="height: 90%; animation-delay: 0.5s;"></div>
+                        <div class="wave-bar" style="height: 60%; animation-delay: 0.6s;"></div>
+                        <div class="wave-bar" style="height: 40%; animation-delay: 0.7s;"></div>
+                        <div style="position: absolute; color: var(--text-light);">Toque no play acima ☝️</div>
+                    </div>
+
+                    <div class="record-section">
+                        <button class="record-button" id="shadowRecordBtn" onclick="recordShadowing()">🎤</button>
+                        <div id="shadowFeedback"></div>
+                        
+                        <div class="similarity-meter hidden" id="similarityMeter">
+                            <div class="meter-label">
+                                <span>Precisão da Pronúncia</span>
+                                <span id="similarityPercent">0%</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div class="meter-fill" id="similarityFill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETAPA 3: EXERCÍCIOS -->
+                <div class="exercise-stage hidden" id="stage3">
+                    <span class="exercise-type-badge">Complete a Frase</span>
+                    
+                    <div class="exercise-question">
+                        Complete o diálogo:<br><br>
+                        Recepcionista: "Hello! <span class="blank" id="blank1">_____</span>"<br>
+                        Você: "My name is Carlos."
+                    </div>
+
+                    <div class="options-grid" id="exerciseOptions">
+                        <div class="option-card" onclick="checkAnswer(this, false)">What is your name?</div>
+                        <div class="option-card" onclick="checkAnswer(this, true)">What's your name?</div>
+                        <div class="option-card" onclick="checkAnswer(this, false)">How are you?</div>
+                        <div class="option-card" onclick="checkAnswer(this, false)">Where are you from?</div>
+                    </div>
+
+                    <div id="exerciseFeedback"></div>
+                </div>
+
+                <!-- ETAPA 4: CONVERSA COM EMMA -->
+                <div class="chat-stage hidden" id="stage4">
+                    <div class="chat-context">
+                        <strong>🎭 Situação:</strong> Emma é a recepcionista do hotel. Ela vai fazer perguntas e você deve responder em inglês.
+                    </div>
+
+                    <div class="emma-chat-box" id="chatBox">
+                        <div class="chat-message emma-msg">
+                            <div class="emma-avatar">E</div>
+                            <div class="emma-bubble">
+                                Good afternoon! Welcome to our hotel. What's your name?
+                                <div style="margin-top: 0.5rem; font-size: 0.875rem; opacity: 0.7;">
+                                    (Boa tarde! Bem-vindo ao nosso hotel. Qual seu nome?)
                                 </div>
-                                <div class="message-text">
-                                    Hey there! I'm Emma, your English practice partner! I'm so excited to help you become fluent in 90 days. Don't worry about making mistakes - that's how we learn! Ready to chat?
-                                </div>
-                                <div class="message-actions">
-                                    <button class="msg-btn" onclick="speakText('Hey there! I am Emma, your English practice partner! I am so excited to help you become fluent in 90 days. Do not worry about making mistakes - that is how we learn! Ready to chat?')">🔊 Ouvir</button>
-                                    <button class="msg-btn" onclick="showTranslation(this, 'Oi! Eu sou a Emma, sua parceira de prática de inglês! Estou super animada para te ajudar a ficar fluente em 90 dias. Não se preocupe em errar - é assim que a gente aprende! Pronto pra conversar?')">🇧🇷 Traduzir</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="voice-status" id="voiceStatus">Clique no microfone para falar em inglês</div>
-                        <div class="chat-input-area">
-                            <div class="input-container">
-                                <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()" title="Falar">🎤</button>
-                                <input type="text" class="chat-input" id="chatInput" placeholder="Digite em inglês ou use o microfone..." onkeypress="handleKeyPress(event)">
-                                <button class="send-btn" onclick="sendMessage()" title="Enviar">➤</button>
                             </div>
                         </div>
                     </div>
+
+                    <div class="conversation-hints">
+                        <div class="hint-title">💡 Clique para usar:</div>
+                        <div class="hint-chips">
+                            <span class="hint-chip" onclick="useHint('My name is...')">My name is...</span>
+                            <span class="hint-chip" onclick="useHint('I am from...')">I am from...</span>
+                            <span class="hint-chip" onclick="useHint('Nice to meet you')">Nice to meet you</span>
+                            <span class="hint-chip" onclick="useHint('Thank you')">Thank you</span>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area" style="margin-top: 1rem;">
+                        <button class="chat-voice-btn" id="chatVoiceBtn" onclick="recordChat()">🎤</button>
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Digite sua resposta em inglês..." onkeypress="handleChatKey(event)">
+                        <button class="chat-send-btn" onclick="sendChatMessage()">➤</button>
+                    </div>
                 </div>
-            </main>
+
+                <!-- ETAPA 5: REVIEW -->
+                <div class="review-card hidden" id="stage5">
+                    <div class="review-title">📚 Resumo da Lição</div>
+                    <div class="review-items" id="reviewItems">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Navegação -->
+            <div class="lesson-nav">
+                <button class="nav-btn nav-btn-secondary hidden" id="prevBtn" onclick="previousStage()">← Voltar</button>
+                <button class="nav-btn nav-btn-primary" id="nextBtn" onclick="nextStage()">Continuar ➤</button>
+            </div>
         </div>
     </div>
 
     <script>
         // ==========================================
-        // DADOS DO PLANO DE 90 DIAS
+        // SISTEMA DE LIÇÃO INTELIGENTE
         // ==========================================
         
-        const plano90Dias = {
-            fase1: {
-                titulo: "Fase 1: Sobrevivência (Dias 1-30)",
-                descricao: "Aprenda o essencial para se comunicar em situações básicas",
-                dias: []
-            },
-            fase2: {
-                titulo: "Fase 2: Conversação (Dias 31-60)", 
-                descricao: "Desenvolva capacidade de expressar opiniões e experiências",
-                dias: []
-            },
-            fase3: {
-                titulo: "Fase 3: Fluência (Dias 61-90)",
-                descricao: "Pense em inglês e participe de conversas complexas",
-                dias: []
-            }
+        let currentStage = 1;
+        const totalStages = 5;
+        let lessonTime = 0;
+        let timerInterval;
+        let conversationHistory = [];
+        let userPerformance = {
+            shadowing: 0,
+            exercises: 0,
+            conversation: 0
         };
 
-        // Gerar tarefas para todos os 90 dias
-        const topicosFase1 = [
-            ["Apresentações", "Dizer nome, idade, de onde é", "Hello, my name is..."],
-            ["Cumprimentos", "Bom dia, boa tarde, como vai", "Good morning! How are you?"],
-            ["Números 1-20", "Contar e dizer idade", "I am twenty-five years old"],
-            ["Família", "Falar sobre pais e irmãos", "This is my mother"],
-            ["Cores", "Descrever objetos", "The sky is blue"],
-            ["Comidas básicas", "Pedir comida", "I would like a coffee"],
-            ["Bebidas", "Pedir no restaurante", "Can I have water, please?"],
-            ["Dias da semana", "Falar sobre rotina", "Today is Monday"],
-            ["Horas", "Dizer as horas", "It is three o'clock"],
-            ["Verbo To Be", "Ser e estar", "I am happy / She is a doctor"],
-            ["Profissões", "Falar sobre trabalho", "I work as a teacher"],
-            ["Lugares na cidade", "Perguntar direções", "Where is the bathroom?"],
-            ["Transporte", "Meios de transporte", "I take the bus"],
-            ["Compras", "Preços e pagamento", "How much is this?"],
-            ["Roupas", "Descrever vestuário", "I need a new shirt"],
-            ["Clima", "Falar sobre tempo", "It is raining today"],
-            ["Sentimentos básicos", "Expressar emoções", "I feel tired"],
-            ["Casa - cômodos", "Descrever casa", "This is my bedroom"],
-            ["Móveis", "Objetos da casa", "The table is in the kitchen"],
-            ["Rotina diária", "Hábitos matinais", "I wake up at 7 AM"],
-            ["Verbos rotina", "Ações diárias", "I brush my teeth"],
-            ["Lazer", "Hobbies simples", "I like to read books"],
-            ["Música", "Gostos musicais", "I enjoy listening to pop"],
-            ["Esportes", "Atividades físicas", "I play soccer"],
-            ["Filmes", "Preferências", "I love action movies"],
-            ["Descrição física", "Aparência", "He is tall with brown hair"],
-            ["Personalidade", "Características", "She is very kind"],
-            ["Planos imediatos", "Futuro próximo", "I am going to study"],
-            ["Confirmações", "Sim, não, talvez", "Yes, I agree / No, thanks"],
-            ["Revisão Fase 1", "Consolidar aprendizado", "Review all lessons"]
-        ];
-
-        const topicosFase2 = [
-            ["Passado simples", "Ações passadas", "Yesterday I went to..."],
-            ["Experiências", "Viagens e eventos", "I have visited Paris"],
-            ["Planos futuros", "Intenções", "I will travel next year"],
-            ["Comparações", "Mais que, menos que", "This is better than that"],
-            ["Opiniões", "Concordar e discordar", "I think that..."],
-            ["Sugestões", "Dar ideias", "How about going to..."],
-            ["Pedidos", "Perguntas formais", "Could you help me?"],
-            ["Desculpas", "Pedir desculpas", "I am sorry for..."],
-            ["Notícias", "Contar histórias", "Guess what happened!"],
-            ["Sonhos", "Aspirações", "I dream of becoming..."],
-            ["Receitas", "Instruções", "First, mix the ingredients"],
-            ["Problemas", "Descrever dificuldades", "I am having trouble with..."],
-            ["Soluções", "Dar conselhos", "You should try to..."],
-            ["Telefone", "Ligações", "May I speak to John?"],
-            ["Entrevista", "Perguntas comuns", "Tell me about yourself"],
-            ["Viagem", "No aeroporto", "Where is gate 5?"],
-            ["Hotel", "Reservas", "I have a reservation"],
-            ["Restaurante", "Pedidos complexos", "I would like the steak, medium rare"],
-            ["Compras", "Experimentar roupas", "Can I try this on?"],
-            ["Banco", "Transações", "I would like to withdraw money"],
-            ["Médico", "Sintomas", "I have a headache"],
-            ["Farmácia", "Remédios", "I need something for allergies"],
-            ["Emergências", "Pedir ajuda", "Help! Call an ambulance"],
-            ["Direções", "Navegação", "Turn left at the corner"],
-            ["Transporte público", "Horários", "When does the next train leave?"],
-            ["Trabalho", "Reuniões", "Let us schedule a meeting"],
-            ["E-mail formal", "Correspondência", "Dear Mr. Smith..."],
-            ["Apresentações", "Falar em público", "Today I will talk about..."],
-            ["Networking", "Conhecer pessoas", "What do you do for a living?"],
-            ["Revisão Fase 2", "Consolidar", "Master all conversations"]
-        ];
-
-        const topicosFase3 = [
-            ["Debates", "Argumentação", "In my opinion, the issue is..."],
-            ["Notícias", "Comentar atualidades", "Have you heard about...?"],
-            ["Cultura", "Diferenças culturais", "In my country, we..."],
-            ["Humor", "Piadas e sarcasmo", "That is so funny!"],
-            ["Ironia", "Entender nuances", "Oh, great... (sarcastic)"],
-            ["Expressões idiomáticas", "Frases nativas", "It is raining cats and dogs"],
-            ["Phrasal verbs", "Verbos compostos", "Give up, look forward to"],
-            ["Conectivos", "Ligar ideias", "Furthermore, however, therefore"],
-            ["Hipóteses", "Situações imaginárias", "If I were you, I would..."],
-            ["Lamentações", "Arrependimento", "I wish I had studied more"],
-            ["Especulações", "Futuro incerto", "It might rain tomorrow"],
-            ["Negociação", "Acordos", "Let us meet halfway"],
-            ["Reclamações", "Resolver problemas", "I am not satisfied with..."],
-            ["Elogios", "Dar e receber", "You did an amazing job!"],
-            ["Consolo", "Apoiar alguém", "I am here for you"],
-            ["Segredos", "Confidências", "Between you and me..."],
-            ["Fofoca", "Conversas casuais", "Did you hear that...?"],
-            ["Metáforas", "Linguagem figurada", "Time is money"],
-            ["Storytelling", "Contar histórias", "Once upon a time..."],
-            ["Persuasão", "Convencer", "You will not regret it"],
-            ["Apresentação pessoal", "Pitch", "Let me introduce myself"],
-            ["Feedback", "Crítica construtiva", "I liked it, but maybe..."],
-            ["Mediação", "Resolver conflitos", "I see both points of view"],
-            ["Inovação", "Ideias criativas", "What if we tried..."],
-            ["Tecnologia", "Discussões modernas", "AI is changing everything"],
-            ["Meio ambiente", "Temas globais", "We need to act now"],
-            ["Filosofia", "Pensamentos profundos", "What is the meaning of..."],
-            ["Literatura", "Analisar textos", "The author suggests that..."],
-            ["Improvisação", "Pensar rápido", "Off the top of my head..."],
-            ["Fluência Total", "Teste final", "Speak freely for 10 minutes"]
-        ];
-
-        // Combinar todos os tópicos
-        const todasTarefas = [...topicosFase1, ...topicosFase2, ...topicosFase3];
-
-        // Estado do usuário
-        let estado = {
-            diaAtual: 1,
-            tarefasCompletadas: [],
-            conquistas: [],
-            mensagens: []
-        };
-
-        // Carregar do localStorage
-        function carregarEstado() {
-            const salvo = localStorage.getItem('emmaProgress');
-            if (salvo) {
-                estado = JSON.parse(salvo);
-            }
-            atualizarInterface();
-        }
-
-        function salvarEstado() {
-            localStorage.setItem('emmaProgress', JSON.stringify(estado));
-        }
-
-        // ==========================================
-        // INTERFACE
-        // ==========================================
-
-        function atualizarInterface() {
-            // Atualizar progresso
-            const progresso = (estado.diaAtual / 90) * 100;
-            document.getElementById('progressFill').style.width = progresso + '%';
-            document.getElementById('currentDay').textContent = `Dia ${estado.diaAtual} de 90`;
-            document.getElementById('progressText').textContent = `${Math.round(progresso)}% completo - ${getMotivationalMessage()}`;
-            
-            // Atualizar fase ativa
-            atualizarFaseAtiva();
-            
-            // Gerar tarefas do dia
-            gerarTarefasDia();
-            
-            // Atualizar conquistas
-            atualizarConquistas();
-        }
-
-        function getMotivationalMessage() {
-            const msgs = [
-                "Continue assim! 🚀",
-                "Você está indo muito bem! 💪",
-                "Quase lá! 🎯",
-                "Incrível progresso! ⭐",
-                "Não pare agora! 🔥"
-            ];
-            return msgs[Math.floor(Math.random() * msgs.length)];
-        }
-
-        function atualizarFaseAtiva() {
-            const fase = estado.diaAtual <= 30 ? 1 : estado.diaAtual <= 60 ? 2 : 3;
-            document.querySelectorAll('.phase-card').forEach((card, idx) => {
-                if (idx + 1 === fase) {
-                    card.classList.add('active');
-                } else {
-                    card.classList.remove('active');
+        // Dados da lição atual
+        const lessonData = {
+            title: "Apresentações no Hotel",
+            phrases: [
+                { en: "Hello, my name is...", pt: "Olá, meu nome é...", phonetic: "/həˈloʊ, maɪ neɪm ɪz/" },
+                { en: "Nice to meet you!", pt: "Prazer em conhecê-lo!", phonetic: "/naɪs tuː miːt juː/" },
+                { en: "I'm from Brazil", pt: "Sou do Brasil", phonetic: "/aɪm frʌm brəˈzɪl/" }
+            ],
+            exercises: [
+                {
+                    type: "fill",
+                    question: "Recepcionista: 'Hello! _____'",
+                    context: "Você: 'My name is Carlos.'",
+                    options: ["What is your name?", "What's your name?", "How are you?", "Where are you from?"],
+                    correct: 1
                 }
-            });
-        }
-
-        function gerarTarefasDia() {
-            const container = document.getElementById('dailyTasks');
-            const tarefa = todasTarefas[estado.diaAtual - 1];
-            const data = new Date().toLocaleDateString('pt-BR');
-            document.getElementById('taskDate').textContent = data;
-            
-            const fase = estado.diaAtual <= 30 ? 1 : estado.diaAtual <= 60 ? 2 : 3;
-            const nomeFase = fase === 1 ? 'Sobrevivência' : fase === 2 ? 'Conversação' : 'Fluência';
-            
-            container.innerHTML = `
-                <div class="lesson-section">
-                    <h3>🎯 Foco do Dia: ${tarefa[0]}</h3>
-                    <p style="color: var(--text-light); margin-bottom: 1rem;">${tarefa[1]}</p>
-                    
-                    <div class="phases-grid" style="grid-template-columns: 1fr; margin-bottom: 1rem;">
-                        <div class="phase-card">
-                            <div class="phase-title">Exemplo-chave:</div>
-                            <div style="font-size: 1.25rem; margin: 0.5rem 0; font-weight: 600;">"${tarefa[2]}"</div>
-                            <button onclick="speakText('${tarefa[2]}')" style="background: white; color: var(--primary); border: none; padding: 0.5rem 1rem; border-radius: 1rem; cursor: pointer; margin-top: 0.5rem;">
-                                🔊 Ouvir Pronúncia
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="lesson-section">
-                    <h3>✅ Tarefas de Hoje (15-20 min)</h3>
-                    <ul class="task-list">
-                        <li class="task-item" onclick="toggleTask(this, 'listen')">
-                            <div class="task-checkbox">✓</div>
-                            <div class="task-text">
-                                <strong>Ouça e repita</strong> - Clique no áudio acima 5 vezes e repita em voz alta
-                            </div>
-                            <span class="task-duration">5 min</span>
-                        </li>
-                        <li class="task-item" onclick="toggleTask(this, 'practice')">
-                            <div class="task-checkbox">✓</div>
-                            <div class="task-text">
-                                <strong>Pratique com Emma</strong> - Vá em "Conversa Livre" e use a frase do dia
-                            </div>
-                            <span class="task-duration">10 min</span>
-                        </li>
-                        <li class="task-item" onclick="toggleTask(this, 'create')">
-                            <div class="task-checkbox">✓</div>
-                            <div class="task-text">
-                                <strong>Crie suas variações</strong> - Invente 3 frases diferentes usando o mesmo padrão
-                            </div>
-                            <span class="task-duration">5 min</span>
-                        </li>
-                        <li class="task-item" onclick="toggleTask(this, 'voice')">
-                            <div class="task-checkbox">✓</div>
-                            <div class="task-text">
-                                <strong>Gravação</strong> - Grave-se falando as frases e ouça (use o microfone no chat)
-                            </div>
-                            <span class="task-duration">5 min</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div class="tips-box">
-                    <h4>🎓 Dica da Emma</h4>
-                    <p>Hoje você está na <strong>Fase ${fase}: ${nomeFase}</strong>. ${getDicaFase(fase)}</p>
-                </div>
-                
-                <div style="margin-top: 2rem; text-align: center;">
-                    <button onclick="completarDia()" style="background: linear-gradient(135deg, var(--success), #059669); color: white; border: none; padding: 1rem 2rem; border-radius: 2rem; font-size: 1.1rem; cursor: pointer;">
-                        ✅ Completar Dia ${estado.diaAtual}
-                    </button>
-                    <p style="color: var(--text-light); margin-top: 0.5rem; font-size: 0.875rem;">
-                        Complete as tarefas antes de avançar!
-                    </p>
-                </div>
-            `;
-        }
-
-        function getDicaFase(fase) {
-            const dicas = {
-                1: "Concentre-se em memorizar frases úteis. Não se preocupe com gramática perfeita ainda!",
-                2: "Tente expressar suas próprias ideias. Use o que aprendeu para falar sobre sua vida.",
-                3: "Pense em inglês! Evite traduzir da cabeça. Immerse-se no idioma."
-            };
-            return dicas[fase];
-        }
-
-        function toggleTask(element, type) {
-            element.classList.toggle('completed');
-            if (element.classList.contains('completed')) {
-                if (!estado.tarefasCompletadas.includes(type)) {
-                    estado.tarefasCompletadas.push(type);
-                }
-            } else {
-                estado.tarefasCompletadas = estado.tarefasCompletadas.filter(t => t !== type);
-            }
-            salvarEstado();
-        }
-
-        function completarDia() {
-            if (estado.tarefasCompletadas.length < 4) {
-                alert('Complete todas as tarefas antes de avançar! 💪');
-                return;
-            }
-            
-            estado.diaAtual++;
-            estado.tarefasCompletadas = [];
-            
-            // Adicionar conquista
-            if (estado.diaAtual === 31) estado.conquistas.push("🏆 Completou a Fase 1: Sobrevivência!");
-            if (estado.diaAtual === 61) estado.conquistas.push("🏆 Completou a Fase 2: Conversação!");
-            if (estado.diaAtual === 91) estado.conquistas.push("🏆 PARABÉNS! Você é fluente!");
-            
-            salvarEstado();
-            atualizarInterface();
-            
-            // Mensagem de parabéns
-            alert(`🎉 Parabéns! Você completou o Dia ${estado.diaAtual - 1}! Continue assim!`);
-        }
-
-        function atualizarConquistas() {
-            const list = document.getElementById('achievementsList');
-            if (estado.conquistas.length === 0) {
-                list.innerHTML = '<li class="task-item"><div class="task-text">Complete tarefas para ganhar conquistas! 🎯</div></li>';
-            } else {
-                list.innerHTML = estado.conquistas.map(c => `
-                    <li class="task-item completed">
-                        <div class="task-checkbox">✓</div>
-                        <div class="task-text">${c}</div>
-                    </li>
-                `).join('');
-            }
-        }
-
-        // ==========================================
-        // NAVEGAÇÃO
-        // ==========================================
-
-        function showSection(section) {
-            // Esconder todas as seções
-            document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
-            
-            // Mostrar seção selecionada
-            document.getElementById(section + '-section').classList.remove('hidden');
-            
-            // Atualizar menu ativo
-            document.querySelectorAll('.menu-card').forEach(m => m.classList.remove('active'));
-            event.target.closest('.menu-card').classList.add('active');
-        }
-
-        function showTab(tab) {
-            // Atualizar tabs
-            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
-            
-            if (tab === 'jornada') {
-                // Mostrar grid normal
-                document.querySelector('.grid').style.display = 'grid';
-                document.getElementById('chat-section').classList.add('hidden');
-            } else {
-                // Mostrar apenas chat
-                document.querySelector('.grid').style.display = 'none';
-                document.getElementById('chat-section').classList.remove('hidden');
-                document.getElementById('chat-section').style.display = 'block';
-            }
-        }
-
-        // ==========================================
-        // CHAT COM EMMA (IA SIMULADA)
-        // ==========================================
-
-        const respostasEmma = {
-            // Saudações
-            'hello': "Hello! Great to see you! How are you feeling today? Ready to practice?",
-            'hi': "Hi there! Nice to meet you! What's your name?",
-            'hey': "Hey! How's it going? What would you like to talk about today?",
-            
-            // Como está
-            'how are you': "I'm doing great, thanks for asking! Excited to help you practice English. How about you?",
-            'how are you doing': "I'm wonderful! Ready to learn together. How are you feeling today?",
-            
-            // Nome
-            'my name is': "Nice to meet you! That's a beautiful name. Where are you from?",
-            'i am': "Great to know you! What do you do for fun?",
-            
-            // Origem
-            'from': "That's interesting! I've heard it's beautiful there. What's the weather like today?",
-            'brazil': "Oh, Brazil! I love Brazilian culture! The food, the music... Do you live in a big city?",
-            
-            // Idade
-            'years old': "Great age to learn languages! You're at the perfect time to become fluent.",
-            'old are you': "I'm ageless! But I've been helping people learn English for a long time. How about you?",
-            
-            // Trabalho
-            'work': "That sounds interesting! Do you enjoy what you do?",
-            'job': "Work is important! What would you like to do in the future?",
-            'student': "Being a student is wonderful! What are you studying?",
-            
-            // Família
-            'family': "Family is so important! Do you have brothers or sisters?",
-            'mother': "Mothers are special! What does your mother do?",
-            'father': "Fathers teach us so much! What is your father like?",
-            
-            // Comida
-            'food': "I love talking about food! What's your favorite dish?",
-            'eat': "Eating well is important! What did you have for breakfast today?",
-            'like to eat': "Yum! That sounds delicious. Can you cook it yourself?",
-            
-            // Hobbies
-            'hobby': "Hobbies make life fun! What do you do in your free time?",
-            'like to': "That sounds enjoyable! How long have you been doing that?",
-            'enjoy': "It's great to have passions! What do you like most about it?",
-            
-            // Música
-            'music': "Music is universal! What kind of music do you listen to?",
-            'song': "I love music too! Who is your favorite singer or band?",
-            
-            // Esportes
-            'sport': "Sports keep us healthy! Do you play any sports?",
-            'soccer': "Soccer is so popular in Brazil! Do you have a favorite team?",
-            'football': "Great choice! Do you prefer playing or watching?",
-            
-            // Filmes
-            'movie': "Movies are a great way to learn English! What's your favorite?",
-            'film': "I love cinema! What genre do you prefer - action, comedy, drama?",
-            
-            // Viagem
-            'travel': "Traveling opens the mind! Where would you like to go?",
-            'visit': "That sounds like an amazing destination! What would you like to see there?",
-            
-            // Aprendizado
-            'learn': "Learning English is a journey! What part do you find most challenging?",
-            'difficult': "Don't worry! Mistakes help us learn. What specifically is hard for you?",
-            'hard': "I understand! English can be tricky. Let's practice together!",
-            
-            // Tempo/Clima
-            'weather': "Weather affects our mood! Is it sunny or rainy today?",
-            'today': "Today is a perfect day to practice English! What are your plans?",
-            
-            // Planos
-            'plan': "Planning is important! What are your goals for this week?",
-            'future': "The future is full of possibilities! What do you dream of achieving?",
-            
-            // Despedidas
-            'bye': "Goodbye! Keep practicing every day. See you tomorrow!",
-            'goodbye': "Bye! Remember: consistency is key to fluency!",
-            'see you': "See you later! Don't forget to complete today's tasks!",
-            
-            // Agradecimentos
-            'thank': "You're very welcome! I'm here to help anytime.",
-            'thanks': "No problem! Learning together is my pleasure.",
-            
-            // Não entendeu
-            'understand': "No problem! Let me explain differently. I asked: ",
-            'repeat': "Sure! I said: ",
-            
-            // Padrão
-            'default': [
-                "Interesting! Tell me more about that.",
-                "I see! How does that make you feel?",
-                "Really? That's fascinating! Can you elaborate?",
-                "Oh, I understand! What else would you like to share?",
-                "Great point! Do you have any examples?",
-                "I love learning about you! What else?",
-                "That's cool! Have you always liked that?",
-                "Amazing! How did you get interested in that?"
             ]
         };
 
-        function sendMessage() {
+        // Inicialização
+        window.onload = () => {
+            startLessonTimer();
+            updateProgress();
+        };
+
+        function startLessonTimer() {
+            timerInterval = setInterval(() => {
+                lessonTime++;
+                document.getElementById('lessonTime').textContent = lessonTime;
+            }, 60000); // Atualiza a cada minuto
+        }
+
+        function updateProgress() {
+            const progress = (currentStage / totalStages) * 100;
+            document.getElementById('lessonProgress').style.width = progress + '%';
+            
+            // Mostrar/esconder botão voltar
+            document.getElementById('prevBtn').classList.toggle('hidden', currentStage === 1);
+            
+            // Atualizar texto do botão
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentStage === totalStages) {
+                nextBtn.textContent = 'Completar Lição ✅';
+            } else {
+                nextBtn.textContent = 'Continuar ➤';
+            }
+        }
+
+        function nextStage() {
+            if (currentStage < totalStages) {
+                document.getElementById(`stage${currentStage}`).classList.add('hidden');
+                currentStage++;
+                document.getElementById(`stage${currentStage}`).classList.remove('hidden');
+                
+                if (currentStage === 5) generateReview();
+                
+                updateProgress();
+            } else {
+                completeLesson();
+            }
+        }
+
+        function previousStage() {
+            if (currentStage > 1) {
+                document.getElementById(`stage${currentStage}`).classList.add('hidden');
+                currentStage--;
+                document.getElementById(`stage${currentStage}`).classList.remove('hidden');
+                updateProgress();
+            }
+        }
+
+        // ==========================================
+        // ÁUDIO E SHADOWING
+        // ==========================================
+
+        function playAudio(phrase) {
+            // Usar Google TTS para melhor qualidade
+            const text = phrase === 'hello-my-name-is' ? "Hello, my name is" : "Nice to meet you";
+            const audio = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=en&client=tw-ob`);
+            audio.play();
+            
+            // Feedback visual
+            event.target.classList.add('playing');
+            setTimeout(() => event.target.classList.remove('playing'), 2000);
+        }
+
+        function playAndShadow() {
+            const text = "Hello, my name is [seu nome]";
+            const audio = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=en&client=tw-ob`);
+            audio.play();
+            
+            // Animar ondas
+            document.querySelectorAll('.wave-bar').forEach(bar => {
+                bar.style.animationDuration = '0.5s';
+            });
+            
+            setTimeout(() => {
+                document.querySelectorAll('.wave-bar').forEach(bar => {
+                    bar.style.animationDuration = '1s';
+                });
+            }, 2000);
+        }
+
+        function recordShadowing() {
+            const btn = document.getElementById('shadowRecordBtn');
+            const feedback = document.getElementById('shadowFeedback');
+            const meter = document.getElementById('similarityMeter');
+            
+            if (!('webkitSpeechRecognition' in window)) {
+                feedback.innerHTML = '<div style="color: var(--error);">Use Chrome para este recurso</div>';
+                return;
+            }
+            
+            const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.lang = 'en-US';
+            recognition.continuous = false;
+            
+            recognition.onstart = () => {
+                btn.classList.add('recording');
+                feedback.innerHTML = '<div style="color: var(--secondary);">🎤 Gravando... fale agora!</div>';
+            };
+            
+            recognition.onresult = (event) => {
+                const spoken = event.results[0][0].transcript;
+                const similarity = calculateSimilarity(spoken.toLowerCase(), "hello my name is");
+                
+                meter.classList.remove('hidden');
+                document.getElementById('similarityPercent').textContent = similarity + '%';
+                document.getElementById('similarityFill').style.width = similarity + '%';
+                
+                if (similarity >= 70) {
+                    feedback.innerHTML = '<div style="color: var(--success); font-size: 1.2rem;">🌟 Excelente! Pronúncia perfeita!</div>';
+                    userPerformance.shadowing = 100;
+                } else if (similarity >= 40) {
+                    feedback.innerHTML = '<div style="color: var(--warning);">👍 Bom! Continue praticando.</div>';
+                    userPerformance.shadowing = 70;
+                } else {
+                    feedback.innerHTML = '<div style="color: var(--error);">💪 Quase lá! Tente novamente.</div>';
+                    userPerformance.shadowing = 40;
+                }
+            };
+            
+            recognition.onerror = () => {
+                btn.classList.remove('recording');
+                feedback.innerHTML = '<div style="color: var(--error);">Erro no microfone. Tente novamente.</div>';
+            };
+            
+            recognition.onend = () => {
+                btn.classList.remove('recording');
+            };
+            
+            recognition.start();
+            
+            // Parar após 5 segundos
+            setTimeout(() => {
+                if (btn.classList.contains('recording')) {
+                    recognition.stop();
+                }
+            }, 5000);
+        }
+
+        function calculateSimilarity(str1, str2) {
+            // Algoritmo simples de similaridade
+            const words1 = str1.split(' ');
+            const words2 = str2.split(' ');
+            let matches = 0;
+            
+            words2.forEach(word => {
+                if (words1.some(w => w.includes(word) || word.includes(w))) {
+                    matches++;
+                }
+            });
+            
+            return Math.round((matches / words2.length) * 100);
+        }
+
+        // ==========================================
+        // EXERCÍCIOS
+        // ==========================================
+
+        function checkAnswer(element, isCorrect) {
+            const options = document.querySelectorAll('.option-card');
+            options.forEach(opt => opt.onclick = null); // Desabilitar cliques
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                document.getElementById('blank1').textContent = "What's your name?";
+                document.getElementById('blank1').style.color = "var(--success)";
+                document.getElementById('exerciseFeedback').innerHTML = 
+                    '<div style="color: var(--success); margin-top: 1rem; font-size: 1.1rem;">✅ Correto! "What\'s" é a forma contraída de "What is" - mais natural no inglês falado.</div>';
+                userPerformance.exercises = 100;
+                playSuccessSound();
+            } else {
+                element.classList.add('wrong');
+                document.getElementById('exerciseFeedback').innerHTML = 
+                    '<div style="color: var(--error); margin-top: 1rem;">❌ Não quite. "What\'s your name?" é a forma mais comum.</div>';
+                userPerformance.exercises = 50;
+            }
+        }
+
+        function playSuccessSound() {
+            // Som de sucesso simples
+            const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+            audio.play().catch(() => {});
+        }
+
+        // ==========================================
+        // CONVERSA COM EMMA (IA AVANÇADA)
+        // ==========================================
+
+        const emmaMemory = {
+            userName: null,
+            userCountry: null,
+            turnCount: 0
+        };
+
+        const emmaResponses = {
+            greeting: [
+                { 
+                    en: "Good afternoon! Welcome to our hotel. What's your name?",
+                    pt: "Boa tarde! Bem-vindo ao nosso hotel. Qual seu nome?",
+                    context: "recepcionista"
+                }
+            ],
+            nameResponse: [
+                {
+                    en: (name) => `Nice to meet you, ${name}! Where are you from?`,
+                    pt: (name) => `Prazer em conhecê-lo, ${name}! De onde você é?`,
+                    context: "perguntar origem"
+                }
+            ],
+            countryResponse: [
+                {
+                    en: (country) => `Oh, ${country}! I've heard it's beautiful there. How long will you stay?`,
+                    pt: (country) => `Ah, ${country}! Ouvi dizer que é lindo lá. Quanto tempo vai ficar?`,
+                    context: "perguntar tempo"
+                }
+            ],
+            default: [
+                { en: "Interesting! Tell me more.", pt: "Interessante! Conte-me mais." },
+                { en: "I see! And what brings you here?", pt: "Entendo! E o que o traz aqui?" },
+                { en: "That's great! Are you here for business or pleasure?", pt: "Que ótimo! Está aqui a negócios ou lazer?" }
+            ]
+        };
+
+        function sendChatMessage() {
             const input = document.getElementById('chatInput');
             const text = input.value.trim();
-            
             if (!text) return;
             
             // Adicionar mensagem do usuário
-            addMessage(text, 'user');
+            addUserMessage(text);
             input.value = '';
             
-            // Gerar resposta da Emma
+            // Analisar e responder
             setTimeout(() => {
-                const resposta = gerarRespostaEmma(text);
-                addMessage(resposta, 'emma');
-                speakText(resposta);
-            }, 500);
+                const response = generateEmmaResponse(text);
+                addEmmaMessage(response);
+            }, 1000);
         }
 
-        function addMessage(text, sender) {
-            const container = document.getElementById('chatMessages');
+        function addUserMessage(text) {
+            const chatBox = document.getElementById('chatBox');
             const div = document.createElement('div');
-            div.className = `message ${sender}`;
+            div.className = 'chat-message user-msg';
+            div.innerHTML = `<div class="user-bubble">${text}</div>`;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
             
-            const isEmma = sender === 'emma';
+            // Salvar na memória
+            conversationHistory.push({ role: 'user', text: text });
             
-            div.innerHTML = `
-                <div class="message-header">
-                    ${isEmma ? '<div class="message-avatar">E</div><span>Emma</span>' : '<span>Você</span>'}
-                </div>
-                <div class="message-text">${text}</div>
-                ${isEmma ? `
-                    <div class="message-actions">
-                        <button class="msg-btn" onclick="speakText('${text.replace(/'/g, "\\'")}')">🔊 Ouvir</button>
-                        <button class="msg-btn" onclick="showTranslation(this, '${traduzirParaPT(text).replace(/'/g, "\\'")}')">🇧🇷 Traduzir</button>
-                    </div>
-                ` : ''}
-            `;
-            
-            container.appendChild(div);
-            container.scrollTop = container.scrollHeight;
+            // Extrair informações
+            if (text.toLowerCase().includes('my name is') || text.toLowerCase().includes("i'm")) {
+                const match = text.match(/(?:my name is|i'm|i am)\s+(\w+)/i);
+                if (match) emmaMemory.userName = match[1];
+            }
+            if (text.toLowerCase().includes('from')) {
+                const match = text.match(/from\s+(\w+)/i);
+                if (match) emmaMemory.userCountry = match[1];
+            }
         }
 
-        function gerarRespostaEmma(texto) {
-            const lower = texto.toLowerCase();
+        function addEmmaMessage(response) {
+            const chatBox = document.getElementById('chatBox');
+            const div = document.createElement('div');
+            div.className = 'chat-message emma-msg';
+            div.innerHTML = `
+                <div class="emma-avatar">E</div>
+                <div class="emma-bubble">
+                    ${response.en}
+                    <div style="margin-top: 0.5rem; font-size: 0.875rem; opacity: 0.7;">
+                        (${response.pt})
+                    </div>
+                </div>
+            `;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
             
-            // Verificar palavras-chave
-            for (let key in respostasEmma) {
-                if (lower.includes(key) && key !== 'default') {
-                    const resp = respostasEmma[key];
-                    return Array.isArray(resp) ? resp[Math.floor(Math.random() * resp.length)] : resp;
-                }
+            conversationHistory.push({ role: 'emma', text: response.en });
+            emmaMemory.turnCount++;
+            
+            // Falar a resposta
+            speakWithGoogle(response.en);
+        }
+
+        function generateEmmaResponse(userText) {
+            const lower = userText.toLowerCase();
+            emmaMemory.turnCount++;
+            
+            // Respostas contextuais baseadas na memória
+            if (emmaMemory.turnCount === 1 && !emmaMemory.userName) {
+                return emmaResponses.greeting[0];
             }
             
-            // Resposta padrão aleatória
-            const defaults = respostasEmma.default;
-            return defaults[Math.floor(Math.random() * defaults.length)];
+            if (emmaMemory.userName && !emmaMemory.userCountry) {
+                return {
+                    en: emmaResponses.nameResponse[0].en(emmaMemory.userName),
+                    pt: emmaResponses.nameResponse[0].pt(emmaMemory.userName)
+                };
+            }
+            
+            if (emmaMemory.userCountry) {
+                return {
+                    en: emmaResponses.countryResponse[0].en(emmaMemory.userCountry),
+                    pt: emmaResponses.countryResponse[0].pt(emmaMemory.userCountry)
+                };
+            }
+            
+            // Respostas baseadas em palavras-chave
+            if (lower.includes('thank')) {
+                return { en: "You're welcome! Enjoy your stay!", pt: "De nada! Aproveite sua estadia!" };
+            }
+            if (lower.includes('bye') || lower.includes('goodbye')) {
+                return { en: "Goodbye! Have a wonderful day!", pt: "Adeus! Tenha um dia maravilhoso!" };
+            }
+            if (lower.includes('help')) {
+                return { en: "Of course! I'm here to help. What do you need?", pt: "Claro! Estou aqui para ajudar. O que você precisa?" };
+            }
+            
+            // Resposta padrão
+            const defaultResp = emmaResponses.default[Math.floor(Math.random() * emmaResponses.default.length)];
+            return defaultResp;
         }
 
-        function traduzirParaPT(texto) {
-            // Traduções simples para as respostas comuns
-            const traducoes = {
-                "Hello! Great to see you! How are you feeling today? Ready to practice?": "Olá! Bom te ver! Como você está se sentindo hoje? Pronto para praticar?",
-                "I'm doing great, thanks for asking!": "Estou muito bem, obrigada por perguntar!",
-                "Nice to meet you!": "Prazer em conhecê-lo!",
-                "Interesting! Tell me more about that.": "Interessante! Conte-me mais sobre isso.",
-                "I see! How does that make you feel?": "Entendo! Como isso te faz sentir?",
-                "Goodbye! Keep practicing every day.": "Adeus! Continue praticando todo dia.",
-                "You're very welcome!": "De nada! Estou aqui para ajudar.",
-                "Don't worry! Mistakes help us learn.": "Não se preocupe! Erros nos ajudam a aprender."
+        function useHint(text) {
+            document.getElementById('chatInput').value = text;
+            document.getElementById('chatInput').focus();
+        }
+
+        function recordChat() {
+            const btn = document.getElementById('chatVoiceBtn');
+            
+            if (!('webkitSpeechRecognition' in window)) {
+                alert('Use Chrome para reconhecimento de voz');
+                return;
+            }
+            
+            const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.lang = 'en-US';
+            recognition.continuous = false;
+            
+            recognition.onstart = () => {
+                btn.classList.add('recording');
             };
             
-            return traducoes[texto] || "[Tradução: " + texto.substring(0, 50) + "...]";
-        }
-
-        function showTranslation(btn, text) {
-            const existing = btn.parentElement.nextElementSibling;
-            if (existing && existing.classList.contains('translation')) {
-                existing.remove();
-                btn.textContent = '🇧🇷 Traduzir';
-            } else {
-                const div = document.createElement('div');
-                div.className = 'translation';
-                div.textContent = text;
-                btn.parentElement.after(div);
-                btn.textContent = '❌ Ocultar';
-            }
-        }
-
-        function handleKeyPress(e) {
-            if (e.key === 'Enter') sendMessage();
-        }
-
-        // ==========================================
-        // VOZ - RECONHECIMENTO E SÍNTESE
-        // ==========================================
-
-        let recognition;
-        let isRecording = false;
-
-        function initVoice() {
-            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-                recognition = new SpeechRecognition();
-                recognition.lang = 'en-US';
-                recognition.continuous = false;
-                recognition.interimResults = false;
-                
-                recognition.onstart = () => {
-                    isRecording = true;
-                    document.getElementById('voiceBtn').classList.add('recording');
-                    document.getElementById('voiceStatus').textContent = '🎤 Ouvindo... Fale em inglês!';
-                    document.getElementById('voiceStatus').classList.add('recording');
-                };
-                
-                recognition.onresult = (event) => {
-                    const text = event.results[0][0].transcript;
-                    document.getElementById('chatInput').value = text;
-                    setTimeout(() => sendMessage(), 500);
-                };
-                
-                recognition.onerror = (event) => {
-                    console.error('Erro:', event.error);
-                    alert('Erro no microfone. Verifique se deu permissão. Dica: Use HTTPS!');
-                    stopRecording();
-                };
-                
-                recognition.onend = () => {
-                    stopRecording();
-                };
-            } else {
-                alert('Seu navegador não suporta reconhecimento de voz. Use Chrome!');
-            }
-        }
-
-        function toggleVoice() {
-            if (!recognition) initVoice();
+            recognition.onresult = (event) => {
+                const text = event.results[0][0].transcript;
+                document.getElementById('chatInput').value = text;
+                setTimeout(() => sendChatMessage(), 500);
+            };
             
-            if (isRecording) {
-                recognition.stop();
-            } else {
-                recognition.start();
-            }
+            recognition.onend = () => {
+                btn.classList.remove('recording');
+            };
+            
+            recognition.start();
+            setTimeout(() => recognition.stop(), 15000);
         }
 
-        function stopRecording() {
-            isRecording = false;
-            document.getElementById('voiceBtn').classList.remove('recording');
-            document.getElementById('voiceStatus').textContent = 'Clique no microfone para falar em inglês';
-            document.getElementById('voiceStatus').classList.remove('recording');
+        function handleChatKey(event) {
+            if (event.key === 'Enter') sendChatMessage();
         }
 
-        function speakText(text) {
-            if ('speechSynthesis' in window) {
-                // Cancelar fala anterior
-                window.speechSynthesis.cancel();
-                
+        function speakWithGoogle(text) {
+            const audio = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=en&client=tw-ob`);
+            audio.play().catch(() => {
+                // Fallback
                 const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = 'en-US';
-                utterance.rate = 0.9; // Um pouco mais lento para aprendizado
-                utterance.pitch = 1;
-                
-                // Tentar encontrar voz em inglês
-                const voices = window.speechSynthesis.getVoices();
-                const enVoice = voices.find(v => v.lang.includes('en-US') || v.lang.includes('en-GB'));
-                if (enVoice) utterance.voice = enVoice;
-                
                 window.speechSynthesis.speak(utterance);
-            } else {
-                alert('Seu navegador não suporta áudio.');
-            }
-        }
-
-        // Carregar vozes quando disponíveis
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.onvoiceschanged = () => {
-                // Vozes carregadas
-            };
+            });
         }
 
         // ==========================================
-        // INICIALIZAÇÃO
+        // REVIEW E CONCLUSÃO
         // ==========================================
 
-        window.onload = () => {
-            carregarEstado();
+        function generateReview() {
+            const container = document.getElementById('reviewItems');
+            const avgPerformance = (userPerformance.shadowing + userPerformance.exercises) / 2;
             
-            // Verificar suporte a voz
-            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-                document.getElementById('voiceStatus').textContent = '⚠️ Navegador não suporta voz. Use Chrome.';
-                document.getElementById('voiceBtn').style.display = 'none';
-            }
-        };
+            let items = '';
+            
+            // Shadowing
+            items += `
+                <div class="review-item">
+                    <div class="review-icon ${userPerformance.shadowing >= 70 ? 'mastered' : userPerformance.shadowing >= 40 ? 'learning' : 'struggling'}">
+                        🎤
+                    </div>
+                    <div>
+                        <div style="font-weight: 600;">Pronúncia</div>
+                        <div style="font-size: 0.875rem; color: var(--text-light);">
+                            ${userPerformance.shadowing >= 70 ? 'Excelente!' : 'Continue praticando'}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Exercícios
+            items += `
+                <div class="review-item">
+                    <div class="review-icon ${userPerformance.exercises >= 70 ? 'mastered' : 'learning'}">
+                        ✏️
+                    </div>
+                    <div>
+                        <div style="font-weight: 600;">Gramática</div>
+                        <div style="font-size: 0.875rem; color: var(--text-light);">
+                            ${userPerformance.exercises >= 70 ? 'Dominado!' : 'Quase lá'}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Vocabulário
+            items += `
+                <div class="review-item">
+                    <div class="review-icon mastered">
+                        💬
+                    </div>
+                    <div>
+                        <div style="font-weight: 600;">Novas Palavras</div>
+                        <div style="font-size: 0.875rem; color: var(--text-light);">
+                            Hello, name, nice, meet, you, from
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = items;
+        }
 
-        // Salvar antes de sair
-        window.onbeforeunload = () => {
-            salvarEstado();
-        };
+        function completeLesson() {
+            const content = document.getElementById('lessonContent');
+            content.innerHTML = `
+                <div class="achievement-screen">
+                    <div class="achievement-icon">🏆</div>
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Lição Completada!</h2>
+                    <div class="xp-gained">+50 XP</div>
+                    <p style="color: var(--text-light); margin-bottom: 2rem;">
+                        Você aprendeu a se apresentar em inglês!<br>
+                        Próxima lição: Pedindo informações
+                    </p>
+                    <button onclick="location.reload()" class="nav-btn nav-btn-primary" style="max-width: 300px;">
+                        Próxima Lição ➤
+                    </button>
+                </div>
+            `;
+            
+            document.querySelector('.lesson-nav').style.display = 'none';
+            speakWithGoogle("Congratulations! You completed the lesson!");
+        }
     </script>
 </body>
 </html>
